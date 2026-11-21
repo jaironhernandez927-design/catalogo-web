@@ -37,7 +37,6 @@
             position: relative;
         }
 
-        /* Fondo con gradientes tipo BLUR */
         body::before {
             content: '';
             position: fixed;
@@ -50,7 +49,6 @@
             z-index: -2;
         }
 
-        /* Líneas de velocidad animadas estilo BLUR */
         .speed-lines {
             position: fixed;
             top: 0; left: 0;
@@ -73,7 +71,6 @@
             100% { transform: translateX(100vw); }
         }
 
-        /* Nieve ligera (mantenida) */
         .snowflake {
             position: fixed;
             top: -10px;
@@ -89,7 +86,6 @@
             to { transform: translateY(105vh); }
         }
 
-        /* NAVBAR */
         .navbar {
             position: fixed;
             top: 0;
@@ -129,39 +125,41 @@
             z-index: -1;
         }
 
+        /* MEJORA: Carrito con fondo oscuro para mejor contraste */
         .cart-btn {
             position: relative;
-            background: rgba(10, 17, 40, 0.8);
-            border: 1px solid rgba(0, 212, 255, 0.4);
+            background: rgba(5, 8, 20, 0.95);
+            border: 2px solid rgba(0, 212, 255, 0.5);
             color: var(--blur-cyan);
-            width: 42px;
-            height: 42px;
+            width: 48px;
+            height: 48px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            font-size: 1.2rem;
+            font-size: 1.3rem;
             transition: all 0.3s;
             z-index: 10;
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.3), inset 0 0 10px rgba(0, 0, 0, 0.5);
         }
 
         .cart-btn:hover {
             border-color: var(--blur-cyan);
-            box-shadow: 0 0 20px var(--blur-cyan);
+            box-shadow: 0 0 25px var(--blur-cyan), inset 0 0 10px rgba(0, 0, 0, 0.5);
             transform: scale(1.1);
         }
 
         .cart-badge {
             position: absolute;
-            top: -5px;
-            right: -5px;
+            top: -6px;
+            right: -6px;
             background: var(--blur-accent);
             color: white;
-            font-size: 0.7rem;
+            font-size: 0.75rem;
             font-weight: 800;
-            width: 20px;
-            height: 20px;
+            width: 22px;
+            height: 22px;
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -180,7 +178,6 @@
             100% { transform: scale(1); }
         }
 
-        /* HERO */
         .hero {
             height: 40vh;
             position: relative;
@@ -234,7 +231,6 @@
             text-transform: uppercase;
         }
 
-        /* CONTROLES */
         .catalog-controls {
             padding: 2rem 5% 1rem;
             position: sticky;
@@ -256,13 +252,16 @@
             top: 50%;
             transform: translateY(-50%);
             font-size: 1rem;
-            opacity: 0.6;
             z-index: 2;
+            background: rgba(5, 8, 20, 0.9);
+            padding: 4px 6px;
+            border-radius: 50%;
+            border: 1px solid rgba(0, 212, 255, 0.3);
         }
 
         .search-input {
             width: 100%;
-            padding: 12px 16px 12px 44px;
+            padding: 12px 16px 12px 50px;
             background: rgba(10, 17, 40, 0.8);
             border: 2px solid rgba(0, 212, 255, 0.3);
             border-radius: 0;
@@ -326,7 +325,6 @@
             box-shadow: 0 0 20px var(--blur-cyan);
         }
 
-        /* CATÁLOGO */
         .catalog {
             padding: 1rem 5% 3rem;
         }
@@ -389,7 +387,6 @@
             transform: scale(1.08);
         }
 
-        /* Gorro de Santa */
         .movie-poster::after {
             content: '';
             position: absolute;
@@ -426,7 +423,7 @@
             position: absolute;
             bottom: 8px;
             left: 8px;
-            background: rgba(5, 8, 20, 0.9);
+            background: rgba(5, 8, 20, 0.95);
             border: 1px solid var(--warning);
             color: var(--warning);
             font-family: 'Orbitron', sans-serif;
@@ -508,7 +505,6 @@
             box-shadow: 0 0 25px var(--success);
         }
 
-        /* MODAL CAPÍTULOS */
         .caps-modal {
             display: none;
             position: fixed;
@@ -526,7 +522,6 @@
         .caps-panel {
             background: linear-gradient(135deg, rgba(10, 17, 40, 0.95), rgba(5, 8, 20, 0.95));
             border: 2px solid var(--blur-cyan);
-            border-radius: 0;
             width: 100%;
             max-width: 350px;
             padding: 1.5rem;
@@ -568,7 +563,6 @@
         .caps-btn {
             width: 40px;
             height: 40px;
-            border-radius: 0;
             border: 1px solid rgba(0, 212, 255, 0.4);
             background: rgba(10, 17, 40, 0.8);
             color: var(--blur-cyan);
@@ -600,7 +594,6 @@
         .caps-preview {
             background: rgba(10, 17, 40, 0.6);
             padding: 0.8rem;
-            border-radius: 0;
             margin-bottom: 1.5rem;
             border: 1px solid rgba(0, 212, 255, 0.3);
         }
@@ -624,7 +617,6 @@
             background: transparent;
             border: 1px solid rgba(0, 212, 255, 0.3);
             color: var(--blur-white);
-            border-radius: 0;
             cursor: pointer;
             font-family: 'Orbitron', sans-serif;
             font-weight: 700;
@@ -640,7 +632,6 @@
             background: linear-gradient(90deg, var(--blur-cyan), var(--blur-blue));
             border: none;
             color: var(--blur-dark);
-            border-radius: 0;
             cursor: pointer;
             font-family: 'Orbitron', sans-serif;
             font-weight: 900;
@@ -655,7 +646,6 @@
             box-shadow: 0 0 20px var(--blur-cyan);
         }
 
-        /* MODAL CARRITO */
         .cart-modal {
             display: none;
             position: fixed;
@@ -748,18 +738,26 @@
         }
 
         .cart-item-remove {
-            background: none;
-            border: none;
+            background: rgba(5, 8, 20, 0.8);
+            border: 1px solid rgba(255, 0, 170, 0.3);
             color: var(--blur-accent);
             cursor: pointer;
             font-size: 1.2rem;
-            padding: 4px;
+            padding: 6px;
+            border-radius: 50%;
             transition: all 0.3s;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .cart-item-remove:hover {
-            color: var(--blur-cyan);
-            transform: scale(1.2);
+            background: var(--blur-accent);
+            color: white;
+            border-color: var(--blur-accent);
+            transform: scale(1.1);
         }
 
         .cart-footer {
@@ -785,7 +783,6 @@
             background: linear-gradient(90deg, var(--whatsapp), #1da851);
             color: #000;
             border: none;
-            border-radius: 0;
             font-family: 'Orbitron', sans-serif;
             font-size: 0.9rem;
             font-weight: 900;
@@ -811,7 +808,6 @@
             transform: none;
         }
 
-        /* MODAL INFO */
         .info-modal {
             display: none;
             position: fixed;
@@ -829,7 +825,6 @@
         .info-content {
             background: linear-gradient(135deg, rgba(10, 17, 40, 0.98), rgba(5, 8, 20, 0.98));
             border: 2px solid var(--blur-cyan);
-            border-radius: 0;
             max-width: 500px;
             width: 100%;
             overflow: hidden;
@@ -864,7 +859,6 @@
             transform: scale(1.1);
         }
 
-        /* Scrollbar personalizado */
         ::-webkit-scrollbar { width: 10px; }
         ::-webkit-scrollbar-track { background: var(--blur-dark); }
         ::-webkit-scrollbar-thumb {
@@ -911,7 +905,6 @@
     <div id="noResults" style="display: none; text-align: center; padding: 40px; color: rgba(232,244,255,0.5); grid-column: 1 / -1; font-family: 'Orbitron'; letter-spacing: 3px;">// NO SE ENCONTRARON RESULTADOS //</div>
 </section>
 
-<!-- MODAL SELECCIONAR CAPÍTULOS -->
 <div class="caps-modal" id="capsModal">
     <div class="caps-panel">
         <h3 id="capsModalTitle">Seleccionar Capítulos</h3>
@@ -932,7 +925,6 @@
     </div>
 </div>
 
-<!-- MODAL CARRITO -->
 <div class="cart-modal" id="cartModal" onclick="if(event.target === this) toggleCart()">
     <div class="cart-panel">
         <div class="cart-header">
@@ -954,7 +946,6 @@
     </div>
 </div>
 
-<!-- MODAL INFORMACIÓN -->
 <div class="info-modal" id="infoModal" onclick="if(event.target === this) closeInfoModal()">
     <div class="info-content">
         <button class="info-close" onclick="closeInfoModal()">✕</button>
@@ -2206,6 +2197,16 @@
         "caps_totales": 1
     },
     {
+        "nombre": "Pop Pixie ( 1ra Temporada)  ( Serie Animada)  ( 2011) (26 caps)",
+        "nombre_base": "Pop Pixie ( 1ra Temporada)  ( Serie Animada)  ( 2011)",
+        "categoria": "Series",
+        "poster": "caratulas/coverpop_pixie_1ra_temporada_serie_animada_2011_26_caps.jpg",
+        "rating": null,
+        "sin_caratula": false,
+        "sinopsis": "Sinopsis no disponible.",
+        "caps_totales": 26
+    },
+    {
         "nombre": "Regal Academy ( Serie)  Temp 1 (26 caps)",
         "nombre_base": "Regal Academy ( Serie)  Temp 1",
         "categoria": "Series",
@@ -2553,6 +2554,16 @@
         "rating": 6.25,
         "sin_caratula": false,
         "sinopsis": "Hace dos años, nuestros personajes, el ratón Maurice, y los gatos Vincent y Cleopatra, salvaron la Mona Lisa. Ahora están ansiosos por vivir nuevas aventuras. Maurice encuentra un antiguo papiro que revela la ubicación de un Genio egipcio, quien solo concede un deseo cada mil años. Todos los personajes quieren algo diferente, por lo que compiten para llegar al Genio primero. Durante su viaje por Egipto, visitan las Pirámides, navegan por el Nilo y exploran los túneles secretos de Luxor. A pesar de enfrentarse a peligros, descubren que no necesitan al Genio para cumplir sus deseos, ya que la verdadera riqueza está en la amistad y el trabajo en equipo. Por otro lado, Keisuke Fujiki, un neurocirujano, es acusado injustamente de empujar a su novia desde la azotea del hospital. Ahora es un fugitivo que busca descubrir la verdad detrás de la muerte de su novia.",
+        "caps_totales": 1
+    },
+    {
+        "nombre": "Hermanastras ( 2026)",
+        "nombre_base": "Hermanastras ( 2026)",
+        "categoria": "Muñes",
+        "poster": "caratulas/coverhermanastras_2026.jpg",
+        "rating": 6.271,
+        "sin_caratula": false,
+        "sinopsis": "Sinopsis no disponible.",
         "caps_totales": 1
     },
     {
@@ -2956,13 +2967,13 @@
         "caps_totales": 1
     },
     {
-        "nombre": "Up",
-        "nombre_base": "Up",
+        "nombre": "Up ( 2015)",
+        "nombre_base": "Up ( 2015)",
         "categoria": "Muñes",
-        "poster": "caratulas/coverup.jpg",
+        "poster": "caratulas/coverup_2015.jpg",
         "rating": 8.0,
         "sin_caratula": false,
-        "sinopsis": "Tras atar miles de globos a su casa, Carl Fredricksen, un vendedor de globos jubilado, se embarca en el mundo de los sueños de la infancia. Pero sin que Carl lo sepa, Russell, un explorador de 8 años, se encuentra en el lugar equivocado en el momento equivocado: el porche delantero de la casa. El dúo más improbable conoce a fantásticos amigos como Dug, un perro con un collar especial que le permite hablar, y Kevin, un pájaro de cuatro metros de altura que no vuela. Atrapados en la selva, Carl se da cuenta de que a veces las mayores aventuras de la vida son las que menos esperabas.",
+        "sinopsis": "Sinopsis no disponible.",
         "caps_totales": 1
     },
     {
@@ -3346,6 +3357,16 @@
         "caps_totales": 1
     },
     {
+        "nombre": "El Guardián Último Refugio ( 2026)",
+        "nombre_base": "El Guardián Último Refugio ( 2026)",
+        "categoria": "Películas",
+        "poster": "caratulas/coverel_guardi_n_ltimo_refugio_2026.jpg",
+        "rating": 7.7,
+        "sin_caratula": false,
+        "sinopsis": "Sinopsis no disponible.",
+        "caps_totales": 1
+    },
+    {
         "nombre": "El Heladero ( 2026)",
         "nombre_base": "El Heladero ( 2026)",
         "categoria": "Películas",
@@ -3383,6 +3404,16 @@
         "rating": 7.625,
         "sin_caratula": false,
         "sinopsis": "Tras la muerte de su marido, una mujer busca consuelo junto a la familia de este en su aislada casa familiar. Pero, cuando uno a uno comienzan a convertirse en seres poseídos, el encuentro acaba convirtiéndose en una reunión familiar salida del infierno. Entonces descubre que los votos que hizo en vida siguen vigentes incluso después de la muerte.",
+        "caps_totales": 1
+    },
+    {
+        "nombre": "Fall 2 Punto Muerto ( 2026)",
+        "nombre_base": "Fall 2 Punto Muerto ( 2026)",
+        "categoria": "Películas",
+        "poster": "caratulas/coverfall_2_punto_muerto_2026.jpg",
+        "rating": 7.312,
+        "sin_caratula": false,
+        "sinopsis": "Sinopsis no disponible.",
         "caps_totales": 1
     },
     {
@@ -3516,6 +3547,16 @@
         "caps_totales": 1
     },
     {
+        "nombre": "Máquina de Guerra ( 2026)",
+        "nombre_base": "Máquina de Guerra ( 2026)",
+        "categoria": "Películas",
+        "poster": "caratulas/coverm_quina_de_guerra_2026.jpg",
+        "rating": 7.51,
+        "sin_caratula": false,
+        "sinopsis": "Sinopsis no disponible.",
+        "caps_totales": 1
+    },
+    {
         "nombre": "Peligro En Las Profundidades ( 2026)",
         "nombre_base": "Peligro En Las Profundidades ( 2026)",
         "categoria": "Películas",
@@ -3573,16 +3614,6 @@
         "rating": 6.959,
         "sin_caratula": false,
         "sinopsis": "Lowen Ashleigh es contratada como escritora fantasma por Jeremy Crawford para escribir las novelas de su esposa Verity, autora de bestsellers, impedida tras un accidente. Lowen descubre las inquietantes verdades de Verity mientras reside en casa de los Crawford para trabajar.",
-        "caps_totales": 1
-    },
-    {
-        "nombre": "Vértigo 2 Punto Muerto ( 2026)",
-        "nombre_base": "Vértigo 2 Punto Muerto ( 2026)",
-        "categoria": "Películas",
-        "poster": "caratulas/coverv_rtigo_2_punto_muerto_2026.jpg",
-        "rating": 7.312,
-        "sin_caratula": false,
-        "sinopsis": "Tras perder a su intrépida hermana Shiloh, Jax, profundamente dolida, emprende una peligrosa escalada con Luce, una vieja amiga de Shiloh, para honrar su memoria. Mientras caminan sobre la cuerda floja por los peligrosos tablones del monte Kwan, un aterrador desprendimiento de rocas les deja varados a 1.500 metros de altura. En medio de vértigos, verdades oscuras y giros crueles, Jax debe enfrentarse a sus miedos más profundos para luchar por la supervivencia y el final.",
         "caps_totales": 1
     },
     {
@@ -5366,6 +5397,16 @@
         "caps_totales": 1
     },
     {
+        "nombre": "Beyond the Call to Duty ( 2016)",
+        "nombre_base": "Beyond the Call to Duty ( 2016)",
+        "categoria": "Películas",
+        "poster": "caratulas/coverbeyond_the_call_to_duty_2016.jpg",
+        "rating": 4.0,
+        "sin_caratula": false,
+        "sinopsis": "Sinopsis no disponible.",
+        "caps_totales": 1
+    },
+    {
         "nombre": "Black Adam",
         "nombre_base": "Black Adam",
         "categoria": "Películas",
@@ -5586,6 +5627,16 @@
         "caps_totales": 1
     },
     {
+        "nombre": "El Intercambio Navideño ( 2026)",
+        "nombre_base": "El Intercambio Navideño ( 2026)",
+        "categoria": "Películas",
+        "poster": "caratulas/coverel_intercambio_navide_o_2026.jpg",
+        "rating": 6.408,
+        "sin_caratula": false,
+        "sinopsis": "Sinopsis no disponible.",
+        "caps_totales": 1
+    },
+    {
         "nombre": "El Padrino",
         "nombre_base": "El Padrino",
         "categoria": "Películas",
@@ -5641,6 +5692,16 @@
         "categoria": "Películas",
         "poster": "caratulas/coverextraction_parte_1.jpg",
         "rating": 7.278,
+        "sin_caratula": false,
+        "sinopsis": "Sinopsis no disponible.",
+        "caps_totales": 1
+    },
+    {
+        "nombre": "Fall 1 ( 2022)",
+        "nombre_base": "Fall 1 ( 2022)",
+        "categoria": "Películas",
+        "poster": "caratulas/coverfall_1_2022.jpg",
+        "rating": 7.2,
         "sin_caratula": false,
         "sinopsis": "Sinopsis no disponible.",
         "caps_totales": 1
@@ -5793,6 +5854,16 @@
         "rating": 7.911,
         "sin_caratula": false,
         "sinopsis": "Una estudiante de instituto con amnesia intenta averiguar lo que le sucede, pero esto le mete en más problemas, hasta que descubre algo que no imaginaba.",
+        "caps_totales": 1
+    },
+    {
+        "nombre": "La Cima ( 2022)",
+        "nombre_base": "La Cima ( 2022)",
+        "categoria": "Películas",
+        "poster": "caratulas/coverla_cima_2022.jpg",
+        "rating": 7.542,
+        "sin_caratula": false,
+        "sinopsis": "Sinopsis no disponible.",
         "caps_totales": 1
     },
     {
@@ -6076,6 +6147,16 @@
         "caps_totales": 1
     },
     {
+        "nombre": "Sin Remordimientos de Tom Clancy ( 2021)",
+        "nombre_base": "Sin Remordimientos de Tom Clancy ( 2021)",
+        "categoria": "Películas",
+        "poster": "caratulas/coversin_remordimientos_de_tom_clancy_2021.jpg",
+        "rating": 6.926,
+        "sin_caratula": false,
+        "sinopsis": "Sinopsis no disponible.",
+        "caps_totales": 1
+    },
+    {
         "nombre": "Sisu Aventuras Accion Belico ( 2022)",
         "nombre_base": "Sisu Aventuras Accion Belico ( 2022)",
         "categoria": "Películas",
@@ -6173,6 +6254,16 @@
         "rating": 6.849,
         "sin_caratula": false,
         "sinopsis": "Para los miembros de un movimiento clandestino, ya no es suficiente una noche anual de anarquía y asesinatos, así que deciden devolver a Estados Unidos el caos y las masacres sin fin, donde nadie volverá a estar a salvo... jamás. Adela (Ana de la Reguera) y su esposo Juan (Tenoch Huerta) viven en Texas, donde él trabaja como peón en un rancho para la adinerada familia Tucker. En la mañana después de la tradicional purga, una banda de asesinos enmascarados ataca violenta e ilegalmente a la familia Tucker, Tras este hecho, la familia texana se ve obligada a unirse con Juan y su esposa para enfrentar un país entero a punto de colapsar, que se hunde en un mar de caos y de sangre. Quinta y última entrega de la saga 'The Purge'.",
+        "caps_totales": 1
+    },
+    {
+        "nombre": "The Shadow's Edge Buscar Subtitulo ( 2025)",
+        "nombre_base": "The Shadow's Edge Buscar Subtitulo ( 2025)",
+        "categoria": "Películas",
+        "poster": "caratulas/coverthe_shadow_s_edge_buscar_subtitulo_2025.jpg",
+        "rating": 8.349,
+        "sin_caratula": false,
+        "sinopsis": "Sinopsis no disponible.",
         "caps_totales": 1
     },
     {
@@ -6316,6 +6407,16 @@
         "caps_totales": 1
     },
     {
+        "nombre": "Dany y el Club de los Berracos (6 caps)",
+        "nombre_base": "Dany y el Club de los Berracos",
+        "categoria": "Series",
+        "poster": "caratulas/coverdany_y_el_club_de_los_berracos_6_caps.jpg",
+        "rating": null,
+        "sin_caratula": false,
+        "sinopsis": "Sinopsis no disponible.",
+        "caps_totales": 6
+    },
+    {
         "nombre": "Dany Y El Club De Los Berracos (6 caps)",
         "nombre_base": "Dany Y El Club De Los Berracos",
         "categoria": "Series",
@@ -6334,6 +6435,26 @@
         "sin_caratula": false,
         "sinopsis": "Sinopsis no disponible.",
         "caps_totales": 10
+    },
+    {
+        "nombre": "El Tabo Su Propia Guerra ( 1ra Temporada) (10 caps)",
+        "nombre_base": "El Tabo Su Propia Guerra ( 1ra Temporada)",
+        "categoria": "Series",
+        "poster": "caratulas/coverel_tabo_su_propia_guerra_1ra_temporada_10_caps.jpg",
+        "rating": null,
+        "sin_caratula": false,
+        "sinopsis": "Sinopsis no disponible.",
+        "caps_totales": 10
+    },
+    {
+        "nombre": "PUBERTAD serie animada (15 caps)",
+        "nombre_base": "PUBERTAD serie animada",
+        "categoria": "Series",
+        "poster": "caratulas/coverpubertad_serie_animada_15_caps.jpg",
+        "rating": null,
+        "sin_caratula": false,
+        "sinopsis": "Sinopsis no disponible.",
+        "caps_totales": 15
     },
     {
         "nombre": "Pubertad Serie Animada (15 caps)",
@@ -6356,6 +6477,26 @@
         "caps_totales": 8
     },
     {
+        "nombre": "56 Dias ( 1ra Temporada)  ( 2026) (8 caps)",
+        "nombre_base": "56 Dias ( 1ra Temporada)  ( 2026)",
+        "categoria": "Series",
+        "poster": "caratulas/cover56_dias_1ra_temporada_2026_8_caps.jpg",
+        "rating": null,
+        "sin_caratula": false,
+        "sinopsis": "Cuando se descubre un cadáver sin identificar en un piso de lujo vinculado a Oliver Kennedy y su novia Ciara Wyse, los inspectores Lee Reardon y Karl Connolly reconstruyen los últimos 56 días del romance mortal de la pareja.",
+        "caps_totales": 8
+    },
+    {
+        "nombre": "Al este del Eden ( 2026) (7 caps)",
+        "nombre_base": "Al este del Eden ( 2026)",
+        "categoria": "Series",
+        "poster": "caratulas/coveral_este_del_eden_2026_7_caps.jpg",
+        "rating": null,
+        "sin_caratula": false,
+        "sinopsis": "A comienzos del siglo XX, una mujer de espíritu independiente separa a dos hermanos y desencadena una historia que marcará a dos generaciones.",
+        "caps_totales": 7
+    },
+    {
         "nombre": "Al Este Del Eden ( 2026) (7 caps)",
         "nombre_base": "Al Este Del Eden ( 2026)",
         "categoria": "Series",
@@ -6374,6 +6515,16 @@
         "sin_caratula": false,
         "sinopsis": "Dr. Dawid Łazarz (interpretado por Leszek Lichota), un brillante neurocirujano de una clínica privada cuya vida y carrera se hunden tras una arriesgada operación fallida. Para rehacer su vida, acepta trabajar en un hospital comarcal con menos recursos y mayor presión asistencial, enfrentándose al choque entre la medicina de élite y la realidad del sistema público.",
         "caps_totales": 8
+    },
+    {
+        "nombre": "Avatar La leyenda de Aang ( 2024)  ( 2da Temporada) (7 caps)",
+        "nombre_base": "Avatar La leyenda de Aang ( 2024)  ( 2da Temporada)",
+        "categoria": "Series",
+        "poster": "caratulas/coveravatar_la_leyenda_de_aang_2024_2da_temporada_7_caps.jpg",
+        "rating": null,
+        "sin_caratula": false,
+        "sinopsis": "El nuevo y joven Avatar debe aprender a controlar los elementos para salvar un mundo en guerra, además de enfrentarse a un despiadado enemigo decidido a pararle los pies.",
+        "caps_totales": 7
     },
     {
         "nombre": "Avatar La Leyenda De Aang ( 2da Temporada ( 2024) (7 caps)",
@@ -6406,6 +6557,16 @@
         "caps_totales": 24
     },
     {
+        "nombre": "Chicago Fire ( 1ra Temporada) (15 caps)",
+        "nombre_base": "Chicago Fire ( 1ra Temporada)",
+        "categoria": "Series",
+        "poster": "caratulas/coverchicago_fire_1ra_temporada_15_caps.jpg",
+        "rating": null,
+        "sin_caratula": false,
+        "sinopsis": "El espectáculo sigue las vidas de los bomberos y paramédicos que trabajan en el Departamento de Bomberos de la ciudad de Chicago en la estación de bomberos 51, formada por el Camión 81, la Brigada 3, la Ambulancia 61 y la Patrulla 25.",
+        "caps_totales": 15
+    },
+    {
         "nombre": "Chicago Fire ( 2da Temporada) (20 caps)",
         "nombre_base": "Chicago Fire ( 2da Temporada)",
         "categoria": "Series",
@@ -6416,6 +6577,16 @@
         "caps_totales": 20
     },
     {
+        "nombre": "Chicago Fire ( 2da Temporada) (15 caps)",
+        "nombre_base": "Chicago Fire ( 2da Temporada)",
+        "categoria": "Series",
+        "poster": "caratulas/coverchicago_fire_2da_temporada_15_caps.jpg",
+        "rating": null,
+        "sin_caratula": false,
+        "sinopsis": "El espectáculo sigue las vidas de los bomberos y paramédicos que trabajan en el Departamento de Bomberos de la ciudad de Chicago en la estación de bomberos 51, formada por el Camión 81, la Brigada 3, la Ambulancia 61 y la Patrulla 25.",
+        "caps_totales": 15
+    },
+    {
         "nombre": "Coven Academy ( 1ra Temporada)  ( El Secreto De Las Brujas) (21 caps)",
         "nombre_base": "Coven Academy ( 1ra Temporada)  ( El Secreto De Las Brujas)",
         "categoria": "Series",
@@ -6424,6 +6595,26 @@
         "sin_caratula": false,
         "sinopsis": "En el corazón embrujado de Nueva Orleans, \"Coven Academy: El hechizo de las brujas\" sigue a tres brujas adolescentes y a sus peligrosamente encantadores compañeros brujos en un selecto internado mágico donde el poder es moneda de cambio, los secretos son letales y la atracción es una desventaja. Atrapados entre antiguas guerras sobrenaturales e intereses amorosos prohibidos, el aquelarre debe decidir hasta dónde están dispuestos a llegar para proteger su ciudad y a sí mismos.",
         "caps_totales": 21
+    },
+    {
+        "nombre": "En El Barro ( 1ra Temporada)  ( 2025) (8 caps)",
+        "nombre_base": "En El Barro ( 1ra Temporada)  ( 2025)",
+        "categoria": "Series",
+        "poster": "caratulas/coveren_el_barro_1ra_temporada_2025_8_caps.jpg",
+        "rating": null,
+        "sin_caratula": false,
+        "sinopsis": "Cinco presas forjan un vínculo único tras un accidente mortal, pero la corrupción y las luchas de poder de la cárcel amenazan con separarlas.",
+        "caps_totales": 8
+    },
+    {
+        "nombre": "En El Barro ( 2da Temporada)  ( 2025) (8 caps)",
+        "nombre_base": "En El Barro ( 2da Temporada)  ( 2025)",
+        "categoria": "Series",
+        "poster": "caratulas/coveren_el_barro_2da_temporada_2025_8_caps.jpg",
+        "rating": null,
+        "sin_caratula": false,
+        "sinopsis": "Cinco presas forjan un vínculo único tras un accidente mortal, pero la corrupción y las luchas de poder de la cárcel amenazan con separarlas.",
+        "caps_totales": 8
     },
     {
         "nombre": "En El Barro ( 1ra Temporada)  ( 2025) (8 caps)",
@@ -6476,6 +6667,56 @@
         "caps_totales": 10
     },
     {
+        "nombre": "From ( 1ra Temporada) (10 caps)",
+        "nombre_base": "From ( 1ra Temporada)",
+        "categoria": "Series",
+        "poster": "caratulas/coverfrom_1ra_temporada_10_caps.jpg",
+        "rating": 5.948,
+        "sin_caratula": false,
+        "sinopsis": "Desvela el misterio de un pueblo de pesadilla en el centro de Norteamérica que atrapa a todos los que entran. Mientras los residentes involuntarios luchan por mantener una sensación de normalidad y buscan una salida, también deben sobrevivir a las amenazas del bosque circundante, incluidas las aterradoras criaturas que salen cuando se pone el sol.",
+        "caps_totales": 10
+    },
+    {
+        "nombre": "From ( 2da Temporada) (10 caps)",
+        "nombre_base": "From ( 2da Temporada)",
+        "categoria": "Series",
+        "poster": "caratulas/coverfrom_2da_temporada_10_caps.jpg",
+        "rating": 5.948,
+        "sin_caratula": false,
+        "sinopsis": "Desvela el misterio de un pueblo de pesadilla en el centro de Norteamérica que atrapa a todos los que entran. Mientras los residentes involuntarios luchan por mantener una sensación de normalidad y buscan una salida, también deben sobrevivir a las amenazas del bosque circundante, incluidas las aterradoras criaturas que salen cuando se pone el sol.",
+        "caps_totales": 10
+    },
+    {
+        "nombre": "From ( 3ra Temporada) (10 caps)",
+        "nombre_base": "From ( 3ra Temporada)",
+        "categoria": "Series",
+        "poster": "caratulas/coverfrom_3ra_temporada_10_caps.jpg",
+        "rating": null,
+        "sin_caratula": false,
+        "sinopsis": "Desvela el misterio de un pueblo de pesadilla en el centro de Norteamérica que atrapa a todos los que entran. Mientras los residentes involuntarios luchan por mantener una sensación de normalidad y buscan una salida, también deben sobrevivir a las amenazas del bosque circundante, incluidas las aterradoras criaturas que salen cuando se pone el sol.",
+        "caps_totales": 10
+    },
+    {
+        "nombre": "Good Omens ( 1ra Temporada)",
+        "nombre_base": "Good Omens ( 1ra Temporada)",
+        "categoria": "Series",
+        "poster": "caratulas/covergood_omens_1ra_temporada.jpg",
+        "rating": 7.621,
+        "sin_caratula": false,
+        "sinopsis": "Se acerca el fin del mundo y eso significa que un ángel quisquilloso y un demonio juerguista encantados con la vida en la Tierra deberán unir sus fuerzas para detener el apocalipsis. Pero han perdido al anticristo, un chico de 11 años que no sabe que su destino es acabar con la vida, y se ven obligados a embarcarse en una aventura para encontrarlo y salvar al mundo antes de que sea tarde.",
+        "caps_totales": 0
+    },
+    {
+        "nombre": "Good Omens ( 2da Temporada) (6 caps)",
+        "nombre_base": "Good Omens ( 2da Temporada)",
+        "categoria": "Series",
+        "poster": "caratulas/covergood_omens_2da_temporada_6_caps.jpg",
+        "rating": 7.6,
+        "sin_caratula": false,
+        "sinopsis": "Se acerca el fin del mundo y eso significa que un ángel quisquilloso y un demonio juerguista encantados con la vida en la Tierra deberán unir sus fuerzas para detener el apocalipsis. Pero han perdido al anticristo, un chico de 11 años que no sabe que su destino es acabar con la vida, y se ven obligados a embarcarse en una aventura para encontrarlo y salvar al mundo antes de que sea tarde.",
+        "caps_totales": 6
+    },
+    {
         "nombre": "Good Omens ( 1ra Temporada) (6 caps)",
         "nombre_base": "Good Omens ( 1ra Temporada)",
         "categoria": "Series",
@@ -6526,6 +6767,16 @@
         "caps_totales": 9
     },
     {
+        "nombre": "La Edad Dorada ( 2022) (9 caps)",
+        "nombre_base": "La Edad Dorada ( 2022)",
+        "categoria": "Series",
+        "poster": "caratulas/coverla_edad_dorada_2022_9_caps.jpg",
+        "rating": null,
+        "sin_caratula": false,
+        "sinopsis": "La Edad Dorada comienza en 1882 con la mudanza de la joven Marian Brook de la zona rural de Pensilvania a la ciudad de Nueva York después de la muerte de su padre para vivir con sus tías adineradas Agnes van Rhijn y Ada Brook. Acompañada por Peggy Scott, una aspirante a escritora que busca un nuevo comienzo, Marian se ve envuelta de forma inesperada en una guerra social entre una de sus tías, hija de la vieja riqueza, y sus vecinos tremendamente ricos, un magnate ferroviario despiadado y su ambiciosa esposa, George y Bertha Russell. Expuesta a un mundo al borde de la Edad moderna, ¿Marian seguirá las reglas ya establecidas por la sociedad o forjará su propio camino?",
+        "caps_totales": 9
+    },
+    {
         "nombre": "La Lista Final ( 1ra Temporada) (8 caps)",
         "nombre_base": "La Lista Final ( 1ra Temporada)",
         "categoria": "Series",
@@ -6534,6 +6785,36 @@
         "sin_caratula": false,
         "sinopsis": "El comandante James Reece quiere venganza, mientras investiga las misteriosas fuerzas que hay tras la muerte de todo su pelotón. Ya lejos de la estructura jerárquica del ejército, Reece aplica las lecciones que aprendió durante casi dos décadas de guerra para cazar a los responsables.",
         "caps_totales": 8
+    },
+    {
+        "nombre": "La Lista Final ( 1ra Temporada) (8 caps)",
+        "nombre_base": "La Lista Final ( 1ra Temporada)",
+        "categoria": "Series",
+        "poster": "caratulas/coverla_lista_final_1ra_temporada_8_caps.jpg",
+        "rating": null,
+        "sin_caratula": false,
+        "sinopsis": "El comandante James Reece quiere venganza, mientras investiga las misteriosas fuerzas que hay tras la muerte de todo su pelotón. Ya lejos de la estructura jerárquica del ejército, Reece aplica las lecciones que aprendió durante casi dos décadas de guerra para cazar a los responsables.",
+        "caps_totales": 8
+    },
+    {
+        "nombre": "Destino Las Winx ( 1ra Temporada)  ( 2021) (6 caps)",
+        "nombre_base": "Destino Las Winx ( 1ra Temporada)  ( 2021)",
+        "categoria": "Series",
+        "poster": "caratulas/coverdestino_las_winx_1ra_temporada_2021_6_caps.jpg",
+        "rating": null,
+        "sin_caratula": false,
+        "sinopsis": "Sinopsis no disponible.",
+        "caps_totales": 6
+    },
+    {
+        "nombre": "Destino Las Winx ( 2da Temporada)  ( 2021) (7 caps)",
+        "nombre_base": "Destino Las Winx ( 2da Temporada)  ( 2021)",
+        "categoria": "Series",
+        "poster": "caratulas/coverdestino_las_winx_2da_temporada_2021_7_caps.jpg",
+        "rating": null,
+        "sin_caratula": false,
+        "sinopsis": "Sinopsis no disponible.",
+        "caps_totales": 7
     },
     {
         "nombre": "Destino Las Winx ( 1ra Temporada)  ( 2021) (6 caps)",
@@ -6566,10 +6847,30 @@
         "caps_totales": 8
     },
     {
+        "nombre": "Lupin ( 4ta Temporada) (8 caps)",
+        "nombre_base": "Lupin ( 4ta Temporada)",
+        "categoria": "Series",
+        "poster": "caratulas/coverlupin_4ta_temporada_8_caps.jpg",
+        "rating": null,
+        "sin_caratula": false,
+        "sinopsis": "Inspirado por las aventuras de Arsène Lupin, el ladrón de guante blanco Assane Diop se propone vengar la injusticia sufrida por su padre a manos de una familia rica.",
+        "caps_totales": 8
+    },
+    {
         "nombre": "Mirame Asi El Camino De Noa ( Transmision ( 2026) (24 caps)",
         "nombre_base": "Mirame Asi El Camino De Noa ( Transmision ( 2026)",
         "categoria": "Series",
         "poster": "caratulas/covermirame_asi_el_camino_de_noa_transmision_2026_24_caps.jpg",
+        "rating": null,
+        "sin_caratula": false,
+        "sinopsis": "Sinopsis no disponible.",
+        "caps_totales": 24
+    },
+    {
+        "nombre": "Mirame asi el camino de NOA( 2026)  ( Transmision) (24 caps)",
+        "nombre_base": "Mirame asi el camino de NOA( 2026)  ( Transmision)",
+        "categoria": "Series",
+        "poster": "caratulas/covermirame_asi_el_camino_de_noa_2026_transmision_24_caps.jpg",
         "rating": null,
         "sin_caratula": false,
         "sinopsis": "Sinopsis no disponible.",
@@ -6596,6 +6897,26 @@
         "caps_totales": 8
     },
     {
+        "nombre": "Operativo Lioness ( 1ra Temporada) (8 caps)",
+        "nombre_base": "Operativo Lioness ( 1ra Temporada)",
+        "categoria": "Series",
+        "poster": "caratulas/coveroperativo_lioness_1ra_temporada_8_caps.jpg",
+        "rating": null,
+        "sin_caratula": false,
+        "sinopsis": "Cruz Manuelos, una joven infante de marina ruda pero apasionada, es reclutada para unirse al Equipo Lioness Engagement de la CIA para ayudar a acabar con una organización terrorista desde adentro. Joe, el jefe de estación del programa Lioness, tiene la tarea de capacitar, administrar y liderar a sus agentes encubiertos.",
+        "caps_totales": 8
+    },
+    {
+        "nombre": "Operativo Lioness ( 2da Temporada) (8 caps)",
+        "nombre_base": "Operativo Lioness ( 2da Temporada)",
+        "categoria": "Series",
+        "poster": "caratulas/coveroperativo_lioness_2da_temporada_8_caps.jpg",
+        "rating": null,
+        "sin_caratula": false,
+        "sinopsis": "Cruz Manuelos, una joven infante de marina ruda pero apasionada, es reclutada para unirse al Equipo Lioness Engagement de la CIA para ayudar a acabar con una organización terrorista desde adentro. Joe, el jefe de estación del programa Lioness, tiene la tarea de capacitar, administrar y liderar a sus agentes encubiertos.",
+        "caps_totales": 8
+    },
+    {
         "nombre": "Operativo Lioness ( 2da Temporada) (8 caps)",
         "nombre_base": "Operativo Lioness ( 2da Temporada)",
         "categoria": "Series",
@@ -6614,6 +6935,26 @@
         "sin_caratula": false,
         "sinopsis": "Cruz Manuelos, una joven infante de marina ruda pero apasionada, es reclutada para unirse al Equipo Lioness Engagement de la CIA para ayudar a acabar con una organización terrorista desde adentro. Joe, el jefe de estación del programa Lioness, tiene la tarea de capacitar, administrar y liderar a sus agentes encubiertos.",
         "caps_totales": 8
+    },
+    {
+        "nombre": "Operativo Lioness ( 3era Temporada) (8 caps)",
+        "nombre_base": "Operativo Lioness ( 3era Temporada)",
+        "categoria": "Series",
+        "poster": "caratulas/coveroperativo_lioness_3era_temporada_8_caps.jpg",
+        "rating": null,
+        "sin_caratula": false,
+        "sinopsis": "Cruz Manuelos, una joven infante de marina ruda pero apasionada, es reclutada para unirse al Equipo Lioness Engagement de la CIA para ayudar a acabar con una organización terrorista desde adentro. Joe, el jefe de estación del programa Lioness, tiene la tarea de capacitar, administrar y liderar a sus agentes encubiertos.",
+        "caps_totales": 8
+    },
+    {
+        "nombre": "Playing Gracie Darling ( 1ra Temporada)  ( 2025)",
+        "nombre_base": "Playing Gracie Darling ( 1ra Temporada)  ( 2025)",
+        "categoria": "Series",
+        "poster": "caratulas/coverplaying_gracie_darling_1ra_temporada_2025.jpg",
+        "rating": null,
+        "sin_caratula": false,
+        "sinopsis": "Hace años, su mejor amiga de la infancia desapareció en una sesión de espiritismo. Ahora esta psicóloga debe enfrentarse a su tormentoso pasado cuando se esfuma otra chica.",
+        "caps_totales": 0
     },
     {
         "nombre": "Playing Gracie Darling ( 1ra Temporada)  ( 2025) (6 caps)",
@@ -6636,6 +6977,16 @@
         "caps_totales": 13
     },
     {
+        "nombre": "Primeval ( 2012) (13 caps)",
+        "nombre_base": "Primeval ( 2012)",
+        "categoria": "Series",
+        "poster": "caratulas/coverprimeval_2012_13_caps.jpg",
+        "rating": null,
+        "sin_caratula": false,
+        "sinopsis": "Unas inexplicables anomalías están abriendo agujeros en la barrera del tiempo, permitiendo a las criaturas más salvajes de la evolución, del pasado y del futuro, vagar por el mundo actual. Algunas son feroces, otras inofensivas y todas ellas extrañas, además de tener algo más en común: éste no es su sitio. ¿Sobrevivirá la humanidad a esta nueva amenaza?",
+        "caps_totales": 13
+    },
+    {
         "nombre": "Reacher ( 1era Temporada) (8 caps)",
         "nombre_base": "Reacher ( 1era Temporada)",
         "categoria": "Series",
@@ -6644,6 +6995,36 @@
         "sin_caratula": false,
         "sinopsis": "Cuando el exagente de la Policía Militar Jack Reacher es detenido por un asesinato que no ha cometido, se ve envuelto en una mortífera conspiración llena de policías corruptos, empresarios dudosos y políticos intrigantes. Armado solo con su ingenio, debe averiguar qué pasa en Margrave, Georgia. La primera temporada de Reacher se basa en Zona peligrosa, el superventas internacional de Lee Child.",
         "caps_totales": 8
+    },
+    {
+        "nombre": "Reacher ( 1era Temporada)",
+        "nombre_base": "Reacher ( 1era Temporada)",
+        "categoria": "Series",
+        "poster": "caratulas/coverreacher_1era_temporada.jpg",
+        "rating": 8.136,
+        "sin_caratula": false,
+        "sinopsis": "Cuando el exagente de la Policía Militar Jack Reacher es detenido por un asesinato que no ha cometido, se ve envuelto en una mortífera conspiración llena de policías corruptos, empresarios dudosos y políticos intrigantes. Armado solo con su ingenio, debe averiguar qué pasa en Margrave, Georgia. La primera temporada de Reacher se basa en Zona peligrosa, el superventas internacional de Lee Child.",
+        "caps_totales": 0
+    },
+    {
+        "nombre": "See ( 1ra Temporada)  ( 2019) (3 caps)",
+        "nombre_base": "See ( 1ra Temporada)  ( 2019)",
+        "categoria": "Series",
+        "poster": "caratulas/coversee_1ra_temporada_2019_3_caps.jpg",
+        "rating": 8.1,
+        "sin_caratula": false,
+        "sinopsis": "En un futuro lejano, la humanidad ha perdido el sentido de la vista. Jason Momoa, padre de gemelos que nacen con la mítica capacidad de ver, deberá proteger a su clan de una despiadada reina.",
+        "caps_totales": 3
+    },
+    {
+        "nombre": "See ( 2da Temporada)",
+        "nombre_base": "See ( 2da Temporada)",
+        "categoria": "Series",
+        "poster": "caratulas/coversee_2da_temporada.jpg",
+        "rating": 8.1,
+        "sin_caratula": false,
+        "sinopsis": "En un futuro lejano, la humanidad ha perdido el sentido de la vista. Jason Momoa, padre de gemelos que nacen con la mítica capacidad de ver, deberá proteger a su clan de una despiadada reina.",
+        "caps_totales": 0
     },
     {
         "nombre": "See ( 1ra Temporada)  ( 2019) (8 caps)",
@@ -6664,6 +7045,26 @@
         "sin_caratula": false,
         "sinopsis": "En un futuro lejano, la humanidad ha perdido el sentido de la vista. Jason Momoa, padre de gemelos que nacen con la mítica capacidad de ver, deberá proteger a su clan de una despiadada reina.",
         "caps_totales": 5
+    },
+    {
+        "nombre": "Sky Rojo ( 1ra Temporada)  ( 2021) (8 caps)",
+        "nombre_base": "Sky Rojo ( 1ra Temporada)  ( 2021)",
+        "categoria": "Series",
+        "poster": "caratulas/coversky_rojo_1ra_temporada_2021_8_caps.jpg",
+        "rating": null,
+        "sin_caratula": false,
+        "sinopsis": "Tras un desgraciado giro del destino, tres mujeres atormentadas por el pasado huyen de un burdel y arriesgan la vida para escapar de un proxeneta y sus secuaces.",
+        "caps_totales": 8
+    },
+    {
+        "nombre": "Sky Rojo ( 2da Temporada)  ( 2021) (8 caps)",
+        "nombre_base": "Sky Rojo ( 2da Temporada)  ( 2021)",
+        "categoria": "Series",
+        "poster": "caratulas/coversky_rojo_2da_temporada_2021_8_caps.jpg",
+        "rating": null,
+        "sin_caratula": false,
+        "sinopsis": "Tras un desgraciado giro del destino, tres mujeres atormentadas por el pasado huyen de un burdel y arriesgan la vida para escapar de un proxeneta y sus secuaces.",
+        "caps_totales": 8
     },
     {
         "nombre": "Sky Rojo ( 1ra Temporada)  ( 2021) (8 caps)",
@@ -6736,6 +7137,76 @@
         "caps_totales": 10
     },
     {
+        "nombre": "The Rookie ( 1ra Temporada) (16 caps)",
+        "nombre_base": "The Rookie ( 1ra Temporada)",
+        "categoria": "Series",
+        "poster": "caratulas/coverthe_rookie_1ra_temporada_16_caps.jpg",
+        "rating": null,
+        "sin_caratula": false,
+        "sinopsis": "Comenzar de nuevo no es fácil, especialmente para el chico de una ciudad pequeña John Nolan que, después de un incidente que cambia su vida, está persiguiendo su sueño de ser un oficial de policía de Los Ángeles. Como el novato más viejo de la fuerza, se ha encontrado con el escepticismo de algunos de los superiores que lo ven como una crisis ambulante.",
+        "caps_totales": 16
+    },
+    {
+        "nombre": "The Rookie ( 2da Temporada) (19 caps)",
+        "nombre_base": "The Rookie ( 2da Temporada)",
+        "categoria": "Series",
+        "poster": "caratulas/coverthe_rookie_2da_temporada_19_caps.jpg",
+        "rating": null,
+        "sin_caratula": false,
+        "sinopsis": "Comenzar de nuevo no es fácil, especialmente para el chico de una ciudad pequeña John Nolan que, después de un incidente que cambia su vida, está persiguiendo su sueño de ser un oficial de policía de Los Ángeles. Como el novato más viejo de la fuerza, se ha encontrado con el escepticismo de algunos de los superiores que lo ven como una crisis ambulante.",
+        "caps_totales": 19
+    },
+    {
+        "nombre": "The Rookie ( 3ra Temporada) (14 caps)",
+        "nombre_base": "The Rookie ( 3ra Temporada)",
+        "categoria": "Series",
+        "poster": "caratulas/coverthe_rookie_3ra_temporada_14_caps.jpg",
+        "rating": null,
+        "sin_caratula": false,
+        "sinopsis": "Comenzar de nuevo no es fácil, especialmente para el chico de una ciudad pequeña John Nolan que, después de un incidente que cambia su vida, está persiguiendo su sueño de ser un oficial de policía de Los Ángeles. Como el novato más viejo de la fuerza, se ha encontrado con el escepticismo de algunos de los superiores que lo ven como una crisis ambulante.",
+        "caps_totales": 14
+    },
+    {
+        "nombre": "The Rookie ( 4ta Temporada) (22 caps)",
+        "nombre_base": "The Rookie ( 4ta Temporada)",
+        "categoria": "Series",
+        "poster": "caratulas/coverthe_rookie_4ta_temporada_22_caps.jpg",
+        "rating": null,
+        "sin_caratula": false,
+        "sinopsis": "Comenzar de nuevo no es fácil, especialmente para el chico de una ciudad pequeña John Nolan que, después de un incidente que cambia su vida, está persiguiendo su sueño de ser un oficial de policía de Los Ángeles. Como el novato más viejo de la fuerza, se ha encontrado con el escepticismo de algunos de los superiores que lo ven como una crisis ambulante.",
+        "caps_totales": 22
+    },
+    {
+        "nombre": "The Rookie ( 5ta Temporada) (22 caps)",
+        "nombre_base": "The Rookie ( 5ta Temporada)",
+        "categoria": "Series",
+        "poster": "caratulas/coverthe_rookie_5ta_temporada_22_caps.jpg",
+        "rating": null,
+        "sin_caratula": false,
+        "sinopsis": "Comenzar de nuevo no es fácil, especialmente para el chico de una ciudad pequeña John Nolan que, después de un incidente que cambia su vida, está persiguiendo su sueño de ser un oficial de policía de Los Ángeles. Como el novato más viejo de la fuerza, se ha encontrado con el escepticismo de algunos de los superiores que lo ven como una crisis ambulante.",
+        "caps_totales": 22
+    },
+    {
+        "nombre": "The Rookie ( 6ta Temporada) (10 caps)",
+        "nombre_base": "The Rookie ( 6ta Temporada)",
+        "categoria": "Series",
+        "poster": "caratulas/coverthe_rookie_6ta_temporada_10_caps.jpg",
+        "rating": null,
+        "sin_caratula": false,
+        "sinopsis": "Comenzar de nuevo no es fácil, especialmente para el chico de una ciudad pequeña John Nolan que, después de un incidente que cambia su vida, está persiguiendo su sueño de ser un oficial de policía de Los Ángeles. Como el novato más viejo de la fuerza, se ha encontrado con el escepticismo de algunos de los superiores que lo ven como una crisis ambulante.",
+        "caps_totales": 10
+    },
+    {
+        "nombre": "The Rookie ( 7ma Temporada) (6 caps)",
+        "nombre_base": "The Rookie ( 7ma Temporada)",
+        "categoria": "Series",
+        "poster": "caratulas/coverthe_rookie_7ma_temporada_6_caps.jpg",
+        "rating": null,
+        "sin_caratula": false,
+        "sinopsis": "Comenzar de nuevo no es fácil, especialmente para el chico de una ciudad pequeña John Nolan que, después de un incidente que cambia su vida, está persiguiendo su sueño de ser un oficial de policía de Los Ángeles. Como el novato más viejo de la fuerza, se ha encontrado con el escepticismo de algunos de los superiores que lo ven como una crisis ambulante.",
+        "caps_totales": 6
+    },
+    {
         "nombre": "The Rookie ( 1ra Temporada) (19 caps)",
         "nombre_base": "The Rookie ( 1ra Temporada)",
         "categoria": "Series",
@@ -6806,6 +7277,26 @@
         "caps_totales": 18
     },
     {
+        "nombre": "The Rookie ( 8va Temporada) (18 caps)",
+        "nombre_base": "The Rookie ( 8va Temporada)",
+        "categoria": "Series",
+        "poster": "caratulas/coverthe_rookie_8va_temporada_18_caps.jpg",
+        "rating": null,
+        "sin_caratula": false,
+        "sinopsis": "Sinopsis no disponible.",
+        "caps_totales": 18
+    },
+    {
+        "nombre": "The Witcher ( 1ra Temporada) (8 caps)",
+        "nombre_base": "The Witcher ( 1ra Temporada)",
+        "categoria": "Series",
+        "poster": "caratulas/coverthe_witcher_1ra_temporada_8_caps.jpg",
+        "rating": null,
+        "sin_caratula": false,
+        "sinopsis": "Geralt, un brujo que se dedica a cazar monstruos genéticamente modificados, busca su lugar en un mundo donde a menudo los humanos demuestran ser peores que las bestias.",
+        "caps_totales": 8
+    },
+    {
         "nombre": "The Witcher ( 1ra Temporada) (8 caps)",
         "nombre_base": "The Witcher ( 1ra Temporada)",
         "categoria": "Series",
@@ -6836,14 +7327,14 @@
         "caps_totales": 10
     },
     {
-        "nombre": "Tulsa King ( 3ra Temporada)  ( 2022) (4 caps)",
-        "nombre_base": "Tulsa King ( 3ra Temporada)  ( 2022)",
+        "nombre": "Tulsa King ( 3ra Temporada) (10 caps)",
+        "nombre_base": "Tulsa King ( 3ra Temporada)",
         "categoria": "Series",
-        "poster": "caratulas/covertulsa_king_3ra_temporada_2022_4_caps.jpg",
+        "poster": "caratulas/covertulsa_king_3ra_temporada_10_caps.jpg",
         "rating": null,
         "sin_caratula": false,
         "sinopsis": "Sinopsis no disponible.",
-        "caps_totales": 4
+        "caps_totales": 10
     },
     {
         "nombre": "Appleseed Ex Machina ( 2007) (1 cap)",
@@ -7336,7 +7827,6 @@
     let itemTemporalCaps = null;
     let capsSeleccionados = 1;
 
-    // ===== GENERADOR DE LÍNEAS DE VELOCIDAD ESTILO BLUR =====
     function crearSpeedLines() {
         const container = document.getElementById('speedLines');
         for (let i = 0; i < 12; i++) {
@@ -7350,7 +7840,6 @@
         }
     }
 
-    // ===== GENERADOR DE NIEVE LIGERA =====
     function crearNieve() {
         const numCopos = 30;
         for (let i = 0; i < numCopos; i++) {
