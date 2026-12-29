@@ -19,7 +19,7 @@
 * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
 body { background: var(--bg-dark); color: var(--text-primary); overflow-x: hidden; min-height: 100vh; padding-bottom: 80px; }
 
-/* ===== NIEVE OPTIMIZADA (solo transform/opacity) ===== */
+/* ===== NIEVE OPTIMIZADA: 15 copos + translate3d + will-change ===== */
 .snowflake {
     position: fixed;
     top: -10px;
@@ -38,7 +38,7 @@ body { background: var(--bg-dark); color: var(--text-primary); overflow-x: hidde
     100% { transform: translate3d(0, 105vh, 0); opacity: 0; }
 }
 
-/* ===== NAVBAR CON EFECTO GLASS ===== */
+/* ===== NAVBAR: SIN backdrop-filter en móvil ===== */
 .navbar {
     position: fixed;
     top: 0;
@@ -51,7 +51,6 @@ body { background: var(--bg-dark); color: var(--text-primary); overflow-x: hidde
     background: rgba(26, 10, 10, 0.95);
     border-bottom: 2px solid var(--xmas-red);
     box-shadow: 0 2px 10px rgba(196, 30, 58, 0.3);
-    transition: transform 0.3s ease;
 }
 .logo {
     font-size: 1.4rem;
@@ -60,11 +59,6 @@ body { background: var(--bg-dark); color: var(--text-primary); overflow-x: hidde
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     letter-spacing: -1px;
-    animation: logoGlow 3s ease-in-out infinite alternate;
-}
-@keyframes logoGlow {
-    0% { filter: drop-shadow(0 0 5px rgba(196, 30, 58, 0.5)); }
-    100% { filter: drop-shadow(0 0 15px rgba(196, 30, 58, 0.8)); }
 }
 .cart-btn {
     position: relative;
@@ -79,11 +73,10 @@ body { background: var(--bg-dark); color: var(--text-primary); overflow-x: hidde
     justify-content: center;
     cursor: pointer;
     font-size: 1.2rem;
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    transition: transform 0.15s ease;
     z-index: 10;
 }
 .cart-btn:active { transform: scale(0.92); }
-.cart-btn:hover { box-shadow: 0 0 20px rgba(196, 30, 58, 0.5); }
 .cart-badge {
     position: absolute;
     top: -5px;
@@ -107,7 +100,7 @@ body { background: var(--bg-dark); color: var(--text-primary); overflow-x: hidde
     100% { transform: scale(1); }
 }
 
-/* ===== HERO CON ANIMACIÓN ===== */
+/* ===== HERO ===== */
 .hero {
     height: 35vh;
     position: relative;
@@ -122,11 +115,6 @@ body { background: var(--bg-dark); color: var(--text-primary); overflow-x: hidde
     position: absolute;
     inset: 0;
     background: radial-gradient(circle at 20% 50%, rgba(196, 30, 58, 0.2) 0%, transparent 60%);
-    animation: heroPulse 4s ease-in-out infinite alternate;
-}
-@keyframes heroPulse {
-    0% { opacity: 0.5; }
-    100% { opacity: 1; }
 }
 .hero-content { max-width: 700px; z-index: 2; }
 .hero h1 {
@@ -134,18 +122,9 @@ body { background: var(--bg-dark); color: var(--text-primary); overflow-x: hidde
     font-weight: 900;
     line-height: 1.1;
     margin-bottom: 0.5rem;
-    animation: slideInLeft 0.8s ease-out;
-}
-@keyframes slideInLeft {
-    0% { transform: translateX(-50px); opacity: 0; }
-    100% { transform: translateX(0); opacity: 1; }
 }
 .hero h1 span { color: var(--xmas-red); }
-.hero p {
-    color: var(--text-secondary);
-    font-size: 0.95rem;
-    animation: slideInLeft 0.8s ease-out 0.2s backwards;
-}
+.hero p { color: var(--text-secondary); font-size: 0.95rem; }
 
 /* ===== CONTROLES ===== */
 .catalog-controls {
@@ -175,12 +154,9 @@ body { background: var(--bg-dark); color: var(--text-primary); overflow-x: hidde
     color: white;
     font-size: 0.95rem;
     outline: none;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    transition: border-color 0.2s ease;
 }
-.search-input:focus {
-    border-color: var(--xmas-red);
-    box-shadow: 0 0 20px rgba(196, 30, 58, 0.3);
-}
+.search-input:focus { border-color: var(--xmas-red); }
 .category-tabs {
     display: flex;
     gap: 8px;
@@ -199,17 +175,15 @@ body { background: var(--bg-dark); color: var(--text-primary); overflow-x: hidde
     font-weight: 600;
     white-space: nowrap;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: background 0.15s ease, color 0.15s ease;
 }
-.cat-tab:active { transform: scale(0.95); }
 .cat-tab.active {
     background: var(--gradient-xmas);
     color: white;
     border-color: var(--xmas-red);
-    box-shadow: 0 0 15px rgba(196, 30, 58, 0.4);
 }
 
-/* ===== CATÁLOGO CON ANIMACIONES ===== */
+/* ===== CATÁLOGO: content-visibility + contain ===== */
 .catalog { padding: 1rem 5% 3rem; }
 .movies-grid {
     display: grid;
@@ -222,20 +196,15 @@ body { background: var(--bg-dark); color: var(--text-primary); overflow-x: hidde
     border: 2px solid var(--border);
     display: flex;
     flex-direction: column;
-    contain: layout style paint;
+    /* OPTIMIZACIÓN CRÍTICA: solo renderiza lo visible */
     content-visibility: auto;
     contain-intrinsic-size: auto 320px;
-    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-    animation: fadeInUp 0.5s ease-out backwards;
-}
-@keyframes fadeInUp {
-    0% { transform: translateY(30px); opacity: 0; }
-    100% { transform: translateY(0); opacity: 1; }
+    contain: layout style paint;
+    transition: transform 0.2s ease, border-color 0.2s ease;
 }
 .movie-card:hover {
-    transform: translateY(-8px);
+    transform: translateY(-4px);
     border-color: var(--xmas-red);
-    box-shadow: 0 10px 30px rgba(196, 30, 58, 0.3);
 }
 .movie-poster {
     position: relative;
@@ -249,9 +218,9 @@ body { background: var(--bg-dark); color: var(--text-primary); overflow-x: hidde
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.4s ease;
+    transition: transform 0.3s ease;
 }
-.movie-card:hover .movie-poster img { transform: scale(1.08); }
+.movie-card:hover .movie-poster img { transform: scale(1.05); }
 .movie-poster::after {
     content: '';
     position: absolute;
@@ -267,11 +236,6 @@ body { background: var(--bg-dark); color: var(--text-primary); overflow-x: hidde
     pointer-events: none;
     transform: rotate(15deg);
     filter: drop-shadow(0 3px 5px rgba(0,0,0,0.6));
-    animation: hatBounce 2s ease-in-out infinite;
-}
-@keyframes hatBounce {
-    0%, 100% { transform: rotate(15deg) translateY(0); }
-    50% { transform: rotate(15deg) translateY(-3px); }
 }
 .badge-sin {
     position: absolute;
@@ -284,11 +248,6 @@ body { background: var(--bg-dark); color: var(--text-primary); overflow-x: hidde
     padding: 3px 8px;
     border-radius: 4px;
     z-index: 2;
-    animation: badgePulse 2s ease-in-out infinite;
-}
-@keyframes badgePulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.7; }
 }
 .badge-rating {
     position: absolute;
@@ -318,9 +277,7 @@ body { background: var(--bg-dark); color: var(--text-primary); overflow-x: hidde
     -webkit-box-orient: vertical;
     overflow: hidden;
     cursor: pointer;
-    transition: color 0.2s ease;
 }
-.movie-title:hover { color: var(--xmas-gold); }
 .movie-genre {
     color: var(--xmas-red);
     font-weight: 600;
@@ -341,24 +298,17 @@ body { background: var(--bg-dark); color: var(--text-primary); overflow-x: hidde
     font-weight: 700;
     cursor: pointer;
     margin-top: auto;
-    transition: transform 0.1s ease, box-shadow 0.2s ease;
+    transition: transform 0.1s ease;
     will-change: transform;
 }
 .btn-add-cart:active { transform: scale(0.95); }
-.btn-add-cart:hover { box-shadow: 0 5px 15px rgba(196, 30, 58, 0.4); }
 .btn-add-cart.added {
     background: var(--success);
     color: #000;
     font-weight: 800;
-    animation: addedBounce 0.4s ease;
-}
-@keyframes addedBounce {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.1); }
-    100% { transform: scale(1); }
 }
 
-/* ===== BOTÓN DEL JUEGO FLOTANTE ===== */
+/* ===== JUEGO ===== */
 .game-btn {
     position: fixed;
     top: 80px;
@@ -384,8 +334,6 @@ body { background: var(--bg-dark); color: var(--text-primary); overflow-x: hidde
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-10px); }
 }
-
-/* ===== MODAL DEL JUEGO ===== */
 .game-modal {
     display: none;
     position: fixed;
@@ -397,11 +345,7 @@ body { background: var(--bg-dark); color: var(--text-primary); overflow-x: hidde
     padding: 1rem;
     overflow-y: auto;
 }
-.game-modal.active { display: flex; animation: fadeIn 0.3s ease; }
-@keyframes fadeIn {
-    0% { opacity: 0; }
-    100% { opacity: 1; }
-}
+.game-modal.active { display: flex; }
 .game-container {
     background: linear-gradient(135deg, #2a1515 0%, #1a0a0a 100%);
     border: 3px solid var(--xmas-gold);
@@ -413,11 +357,6 @@ body { background: var(--bg-dark); color: var(--text-primary); overflow-x: hidde
     box-shadow: 0 0 40px rgba(212, 175, 55, 0.3);
     position: relative;
     margin: auto;
-    animation: slideUp 0.4s ease;
-}
-@keyframes slideUp {
-    0% { transform: translateY(50px); opacity: 0; }
-    100% { transform: translateY(0); opacity: 1; }
 }
 .game-title {
     font-size: 1.5rem;
@@ -438,7 +377,7 @@ body { background: var(--bg-dark); color: var(--text-primary); overflow-x: hidde
     border-radius: 10px;
     touch-action: none;
     cursor: none;
-    transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.1s ease;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 #gameCanvas.fever-mode {
     border-color: #ff0000;
@@ -462,7 +401,7 @@ body { background: var(--bg-dark); color: var(--text-primary); overflow-x: hidde
 .hud-label { font-size: 0.65rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; }
 .hud-value { font-size: 1.2rem; font-weight: 900; color: var(--xmas-gold); }
 .game-screen { display: none; }
-.game-screen.active { display: block; animation: fadeIn 0.3s ease; }
+.game-screen.active { display: block; }
 .btn-game {
     display: block;
     width: 100%;
@@ -477,10 +416,9 @@ body { background: var(--bg-dark); color: var(--text-primary); overflow-x: hidde
     cursor: pointer;
     text-transform: uppercase;
     letter-spacing: 1px;
-    transition: transform 0.15s ease, box-shadow 0.2s ease;
+    transition: transform 0.15s ease;
 }
 .btn-game:active { transform: scale(0.98); }
-.btn-game:hover { box-shadow: 0 5px 20px rgba(196, 30, 58, 0.4); }
 .btn-game.secondary {
     background: transparent;
     border: 2px solid var(--xmas-gold);
@@ -496,9 +434,7 @@ body { background: var(--bg-dark); color: var(--text-primary); overflow-x: hidde
     border-radius: 8px;
     margin-bottom: 4px;
     border-left: 3px solid var(--xmas-red);
-    transition: transform 0.2s ease;
 }
-.leaderboard-item:hover { transform: translateX(5px); }
 .leaderboard-item.top1 { border-left-color: #ffd700; background: rgba(255, 215, 0, 0.1); }
 .leaderboard-item.top2 { border-left-color: #c0c0c0; background: rgba(192, 192, 192, 0.08); }
 .leaderboard-item.top3 { border-left-color: #cd7f32; background: rgba(205, 127, 50, 0.08); }
@@ -516,11 +452,6 @@ body { background: var(--bg-dark); color: var(--text-primary); overflow-x: hidde
     text-align: center;
     margin: 12px 0;
     outline: none;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-.name-input:focus {
-    border-color: var(--xmas-gold);
-    box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
 }
 .winner-badge {
     display: inline-block;
@@ -531,18 +462,8 @@ body { background: var(--bg-dark); color: var(--text-primary); overflow-x: hidde
     font-size: 0.9rem;
     font-weight: 900;
     margin: 8px 0;
-    animation: winnerGlow 2s ease-in-out infinite;
 }
-@keyframes winnerGlow {
-    0%, 100% { box-shadow: 0 0 10px rgba(255, 215, 0, 0.5); }
-    50% { box-shadow: 0 0 25px rgba(255, 215, 0, 0.9); }
-}
-.game-over-emoji { font-size: 3rem; text-align: center; margin: 15px 0; animation: bounceIn 0.6s ease; }
-@keyframes bounceIn {
-    0% { transform: scale(0); }
-    50% { transform: scale(1.2); }
-    100% { transform: scale(1); }
-}
+.game-over-emoji { font-size: 3rem; text-align: center; margin: 15px 0; }
 .final-score { text-align: center; font-size: 1.6rem; font-weight: 900; color: var(--xmas-gold); margin: 12px 0; }
 .instructions {
     background: rgba(0, 0, 0, 0.3);
@@ -571,9 +492,7 @@ body { background: var(--bg-dark); color: var(--text-primary); overflow-x: hidde
     cursor: pointer;
     z-index: 10;
     font-size: 1rem;
-    transition: transform 0.2s ease;
 }
-.game-close:hover { transform: scale(1.1); }
 
 /* ===== MODAL CAPS ===== */
 .caps-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 2000; align-items: center; justify-content: center; padding: 1rem; }
@@ -586,10 +505,10 @@ body { background: var(--bg-dark); color: var(--text-primary); overflow-x: hidde
     border: 2px solid var(--xmas-red);
     padding: 1.5rem;
     text-align: center;
-    animation: popIn 0.3s ease;
+    animation: popIn 0.2s ease;
 }
 @keyframes popIn {
-    0% { transform: scale(0.8); opacity: 0; }
+    0% { transform: scale(0.9); opacity: 0; }
     100% { transform: scale(1); opacity: 1; }
 }
 .caps-panel h3 { font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--xmas-red); }
@@ -607,16 +526,15 @@ body { background: var(--bg-dark); color: var(--text-primary); overflow-x: hidde
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: transform 0.15s ease, background 0.2s ease;
+    transition: transform 0.15s ease;
 }
 .caps-btn:active { transform: scale(0.9); background: var(--xmas-red); }
 .caps-number { font-size: 1.5rem; font-weight: 800; width: 60px; text-align: center; color: var(--xmas-gold); }
 .caps-preview { background: var(--bg-glass); padding: 0.8rem; border-radius: 8px; margin-bottom: 1.5rem; border: 1px solid var(--border); }
 .caps-preview-price { color: var(--success); font-size: 1.2rem; font-weight: 800; }
 .caps-actions { display: flex; gap: 0.8rem; }
-.btn-cancel { flex: 1; padding: 10px; background: transparent; border: 2px solid var(--border); color: var(--text-secondary); border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.2s ease; }
-.btn-cancel:active { transform: scale(0.95); }
-.btn-confirm { flex: 1; padding: 10px; background: var(--gradient-xmas); border: none; color: white; border-radius: 8px; cursor: pointer; font-weight: 700; transition: transform 0.15s ease; }
+.btn-cancel { flex: 1; padding: 10px; background: transparent; border: 2px solid var(--border); color: var(--text-secondary); border-radius: 8px; cursor: pointer; font-weight: 600; }
+.btn-confirm { flex: 1; padding: 10px; background: var(--gradient-xmas); border: none; color: white; border-radius: 8px; cursor: pointer; font-weight: 700; }
 .btn-confirm:active { transform: scale(0.96); }
 
 /* ===== CARRITO ===== */
@@ -630,7 +548,7 @@ body { background: var(--bg-dark); color: var(--text-primary); overflow-x: hidde
     border-left: 2px solid var(--xmas-red);
     display: flex;
     flex-direction: column;
-    animation: slideIn 0.3s ease;
+    animation: slideIn 0.2s ease;
 }
 @keyframes slideIn {
     0% { transform: translateX(100%); }
@@ -648,15 +566,13 @@ body { background: var(--bg-dark); color: var(--text-primary); overflow-x: hidde
     border-radius: 8px;
     margin-bottom: 0.8rem;
     border: 1px solid var(--border);
-    transition: transform 0.2s ease;
 }
-.cart-item:hover { transform: translateX(5px); }
 .cart-item-info { flex: 1; }
 .cart-item-name { font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; }
 .cart-item-detail { font-size: 0.75rem; color: var(--text-secondary); }
 .cart-item-price { font-size: 0.85rem; color: var(--xmas-gold); font-weight: 700; }
-.cart-item-remove { background: none; border: none; color: var(--text-secondary); cursor: pointer; font-size: 1.2rem; padding: 4px; transition: transform 0.2s ease; }
-.cart-item-remove:active { transform: scale(1.2); color: var(--xmas-red); }
+.cart-item-remove { background: none; border: none; color: var(--text-secondary); cursor: pointer; font-size: 1.2rem; padding: 4px; }
+.cart-item-remove:active { color: var(--xmas-red); }
 .cart-footer { padding: 1.5rem; border-top: 2px solid var(--xmas-red); background: var(--bg-dark); }
 .cart-total { display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: 800; margin-bottom: 1rem; color: var(--xmas-gold); }
 .btn-checkout {
@@ -673,10 +589,9 @@ body { background: var(--bg-dark); color: var(--text-primary); overflow-x: hidde
     align-items: center;
     justify-content: center;
     gap: 8px;
-    transition: transform 0.15s ease, box-shadow 0.2s ease;
+    transition: transform 0.15s ease;
 }
 .btn-checkout:active { transform: scale(0.98); }
-.btn-checkout:hover { box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4); }
 .btn-checkout:disabled { opacity: 0.5; cursor: not-allowed; }
 
 /* ===== INFO MODAL ===== */
@@ -692,7 +607,6 @@ body { background: var(--bg-dark); color: var(--text-primary); overflow-x: hidde
     position: relative;
     max-height: 90vh;
     overflow-y: auto;
-    animation: popIn 0.3s ease;
 }
 .info-close {
     position: absolute;
@@ -706,11 +620,9 @@ body { background: var(--bg-dark); color: var(--text-primary); overflow-x: hidde
     border-radius: 50%;
     cursor: pointer;
     z-index: 10;
-    transition: transform 0.2s ease;
 }
-.info-close:hover { transform: scale(1.1); }
 
-/* ===== RESPONSIVE ===== */
+/* ===== RESPONSIVE: SIN backdrop-filter ===== */
 @media (max-width: 768px) {
     .movies-grid { grid-template-columns: repeat(2, 1fr); gap: 0.8rem; }
     .logo { font-size: 1.2rem; }
@@ -719,6 +631,7 @@ body { background: var(--bg-dark); color: var(--text-primary); overflow-x: hidde
     .hero { height: 30vh; }
     .hero h1 { font-size: 1.8rem; }
     .navbar { backdrop-filter: none; -webkit-backdrop-filter: none; }
+    /* Desactivar content-visibility en móvil para evitar glitches */
     .movie-card { content-visibility: visible; contain-intrinsic-size: none; }
     .game-btn { width: 55px; height: 55px; font-size: 1.6rem; top: 75px; right: 15px; }
 }
@@ -751,7 +664,7 @@ body { background: var(--bg-dark); color: var(--text-primary); overflow-x: hidde
             <div class="game-subtitle">¡Ayuda a Santa a recoger los regalos!</div>
             <div class="instructions">
                 <div>🎁 <strong style="color:#fff">Regalos:</strong> +10 puntos</div>
-                <div>⭐ <strong style="color:#ffd700">Estrellas:</strong> +50 puntos</div>
+                <div>⭐ <strong style="color:#ffd700">Estrellas:</strong> +30 puntos</div>
                 <div>💣 <strong style="color:#ff4444">Carbón:</strong> -1 vida</div>
                 <div>🎯 <strong style="color:#fff">Meta:</strong> 500 puntos para ganar</div>
                 <div>🎮 <strong style="color:#fff">Control:</strong> Desliza el dedo o mouse</div>
@@ -913,7 +826,7 @@ body { background: var(--bg-dark); color: var(--text-primary); overflow-x: hidde
                 claseBtn = 'btn-add-cart';
             }
             const nombreEsc = item.nombre.replace(/'/g, "\\'").replace(/"/g, '&quot;');
-            htmlParts.push('<div class="movie-card" style="animation-delay: ' + (i * 0.05) + 's"><div class="movie-poster" data-info="' + nombreEsc + '"><img src="' + item.poster + '" alt="" loading="lazy" decoding="async">' + badgeSin + badgeRating + '</div><div class="movie-info"><span class="movie-genre">' + item.categoria + '</span><h3 class="movie-title" data-info="' + nombreEsc + '">' + item.nombre + '</h3><button class="' + claseBtn + '" data-add="' + nombreEsc + '">' + textoBtn + '</button></div></div>');
+            htmlParts.push('<div class="movie-card"><div class="movie-poster" data-info="' + nombreEsc + '"><img src="' + item.poster + '" alt="" loading="lazy" decoding="async">' + badgeSin + badgeRating + '</div><div class="movie-info"><span class="movie-genre">' + item.categoria + '</span><h3 class="movie-title" data-info="' + nombreEsc + '">' + item.nombre + '</h3><button class="' + claseBtn + '" data-add="' + nombreEsc + '">' + textoBtn + '</button></div></div>');
         }
         DOM.grid.innerHTML = htmlParts.join('');
     }
@@ -1018,7 +931,7 @@ body { background: var(--bg-dark); color: var(--text-primary); overflow-x: hidde
     }
 
     // ============================================================
-    // JUEGO NAVIDEÑO v55 CON DIFICULTAD DINÁMICA
+    // JUEGO NAVIDEÑO v56 ULTRA PERFORMANCE
     // ============================================================
     const Game = (function() {
         const CONFIG = {
